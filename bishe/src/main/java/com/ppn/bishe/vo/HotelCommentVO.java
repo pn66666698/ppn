@@ -1,0 +1,38 @@
+package com.ppn.bishe.vo;
+
+
+import lombok.Data;
+
+import java.io.Serializable;
+import java.util.Date;
+
+/**
+ * 酒店点评表：存储用户对酒店订单的评价和评分信息
+ * t_hotel_comment
+ */
+@Data
+
+public class HotelCommentVO implements Serializable {
+ private Integer hotelOrderId;
+ /**
+  * 关联用户
+  */
+ private Integer userId;
+ /**
+  * 点评内容
+  */
+ private String content;
+ /**
+  * 评分（1-5分）
+  */
+ private Integer score;
+ /**
+  * 点评图片（逗号分隔）
+  */
+ private String imgUrls;
+ /**
+  * 创建时间
+  */
+ private Date createTime;
+ private static final long serialVersionUID = 1L;
+}

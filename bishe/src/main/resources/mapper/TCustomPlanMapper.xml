@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.TCustomPlanMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.TCustomPlan">
+    <id column="plan_id" jdbcType="INTEGER" property="planId" />
+    <result column="user_id" jdbcType="INTEGER" property="userId" />
+    <result column="require_id" jdbcType="INTEGER" property="requireId" />
+    <result column="plan_name" jdbcType="VARCHAR" property="planName" />
+    <result column="total_budget" jdbcType="DECIMAL" property="totalBudget" />
+    <result column="total_days" jdbcType="INTEGER" property="totalDays" />
+    <result column="start_date" jdbcType="DATE" property="startDate" />
+    <result column="plan_status" jdbcType="OTHER" property="planStatus" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    plan_id, user_id, require_id, plan_name, total_budget, total_days, start_date, plan_status, 
+    create_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_custom_plan
+    where plan_id = #{planId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from t_custom_plan
+    where plan_id = #{planId,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="plan_id" keyProperty="planId" parameterType="com.ppn.bishe.entity.TCustomPlan" useGeneratedKeys="true">
+    insert into t_custom_plan (user_id, require_id, plan_name, 
+      total_budget, total_days, start_date, 
+      plan_status, create_time)
+    values (#{userId,jdbcType=INTEGER}, #{requireId,jdbcType=INTEGER}, #{planName,jdbcType=VARCHAR}, 
+      #{totalBudget,jdbcType=DECIMAL}, #{totalDays,jdbcType=INTEGER}, #{startDate,jdbcType=DATE}, 
+      #{planStatus,jdbcType=OTHER}, #{createTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="plan_id" keyProperty="planId" parameterType="com.ppn.bishe.entity.TCustomPlan" useGeneratedKeys="true">
+    insert into t_custom_plan
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="requireId != null">
+        require_id,
+      </if>
+      <if test="planName != null">
+        plan_name,
+      </if>
+      <if test="totalBudget != null">
+        total_budget,
+      </if>
+      <if test="totalDays != null">
+        total_days,
+      </if>
+      <if test="startDate != null">
+        start_date,
+      </if>
+      <if test="planStatus != null">
+        plan_status,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        #{userId,jdbcType=INTEGER},
+      </if>
+      <if test="requireId != null">
+        #{requireId,jdbcType=INTEGER},
+      </if>
+      <if test="planName != null">
+        #{planName,jdbcType=VARCHAR},
+      </if>
+      <if test="totalBudget != null">
+        #{totalBudget,jdbcType=DECIMAL},
+      </if>
+      <if test="totalDays != null">
+        #{totalDays,jdbcType=INTEGER},
+      </if>
+      <if test="startDate != null">
+        #{startDate,jdbcType=DATE},
+      </if>
+      <if test="planStatus != null">
+        #{planStatus,jdbcType=OTHER},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.TCustomPlan">
+    update t_custom_plan
+    <set>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=INTEGER},
+      </if>
+      <if test="requireId != null">
+        require_id = #{requireId,jdbcType=INTEGER},
+      </if>
+      <if test="planName != null">
+        plan_name = #{planName,jdbcType=VARCHAR},
+      </if>
+      <if test="totalBudget != null">
+        total_budget = #{totalBudget,jdbcType=DECIMAL},
+      </if>
+      <if test="totalDays != null">
+        total_days = #{totalDays,jdbcType=INTEGER},
+      </if>
+      <if test="startDate != null">
+        start_date = #{startDate,jdbcType=DATE},
+      </if>
+      <if test="planStatus != null">
+        plan_status = #{planStatus,jdbcType=OTHER},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where plan_id = #{planId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.TCustomPlan">
+    update t_custom_plan
+    set user_id = #{userId,jdbcType=INTEGER},
+      require_id = #{requireId,jdbcType=INTEGER},
+      plan_name = #{planName,jdbcType=VARCHAR},
+      total_budget = #{totalBudget,jdbcType=DECIMAL},
+      total_days = #{totalDays,jdbcType=INTEGER},
+      start_date = #{startDate,jdbcType=DATE},
+      plan_status = #{planStatus,jdbcType=OTHER},
+      create_time = #{createTime,jdbcType=TIMESTAMP}
+    where plan_id = #{planId,jdbcType=INTEGER}
+  </update>
+</mapper>

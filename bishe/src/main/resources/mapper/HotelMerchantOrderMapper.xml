@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.HotelMerchantOrderMapper">
+
+    <select id="countByCondition" parameterType="map" resultType="long">
+        select count(*)
+        FROM t_hotel_order o
+                 LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+                 LEFT JOIN t_hotel_merchant m ON m.merchant_id = h.merchant_id
+                 LEFT JOIN t_user u ON u.user_id = m.user_id
+        <where>
+            u.user_id = #{userId}
+            <if test="key != null ">
+            and (o.order_no like concat('%',#{key},'%')
+        or o.contact_name like concat('%',#{key},'%')
+        or o.contact_phone like concat('%',#{key},'%')
+             or h.hotel_name like concat('%',#{key},'%'))
+            </if>
+        </where>
+
+    </select>
+
+    <select id="queryByPage" parameterType="map" resultType="com.ppn.bishe.dto.HotelOrderListDTO">
+     select o.order_id,
+            o.order_no,
+            o.check_in_time,
+            o.check_out_time,
+            o.room_type,
+            o.room_num,
+            o.total_price,
+            o.order_status,
+            o.create_time,
+            o.pay_time,
+            o.update_time,
+
+            h.hotel_name,
+            m.merchant_name,
+            o.contact_name,
+            o.contact_phone
+     FROM t_hotel_order o
+              LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+              LEFT JOIN t_hotel_merchant m ON m.merchant_id = h.merchant_id
+              LEFT JOIN t_user u ON u.user_id = m.user_id
+     <where>
+         u.user_id = #{userId}
+         <if test="key != null ">
+         and (o.order_no like concat('%',#{key},'%')
+     or o.contact_name like concat('%',#{key},'%')
+     or o.contact_phone like concat('%',#{key},'%')
+             or h.hotel_name like concat('%',#{key},'%'))
+         </if>
+     </where>
+     order by o.update_time desc
+    limit #{offset},#{pageSize}
+    </select>
+
+
+    <select id="selectDetail" parameterType="map" resultType="com.ppn.bishe.dto.MerchantHotelOrderDTO">
+        SELECT
+            -- 订单基本信息
+            o.order_id,
+            o.order_no,
+            o.total_price,
+            o.order_status,
+            o.contact_name,
+            o.contact_phone,
+            o.check_in_time,
+            o.check_out_time,
+            o.room_type,
+            o.room_num,
+            o.create_time,
+            o.pay_time,
+            o.update_time,
+            o.room_id,
+
+            -- 酒店信息
+            h.hotel_id,
+            h.hotel_name,
+            h.address as hotel_address,
+            h.phone as hotel_phone,
+            h.star_level as hotel_star_level,
+
+            -- 商家信息
+            m.merchant_id,
+            m.merchant_name,
+            m.contact_person as merchant_contact_person,
+            m.contact_phone as merchant_contact_phone,
+
+            -- 用户信息（订单用户）
+            u.user_id,
+            u.nickname as user_nickname,
+            u.phone as user_phone,
+
+            -- 房型信息（如果存在）
+            r.room_name,
+            r.area,
+            r.bed_type,
+            r.facilities,
+            r.price as room_price
+
+        FROM t_hotel_order o
+                 LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+                 LEFT JOIN t_hotel_merchant m ON m.merchant_id = h.merchant_id
+                 LEFT JOIN t_user u ON u.user_id = o.user_id
+                 LEFT JOIN t_hotel_room r ON o.room_id = r.room_id  -- 关联房型表
+        where m.user_id = #{userId}
+          and o.order_id = #{orderId}
+    </select>
+</mapper>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.TScenicSpotMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.TScenicSpot">
+    <id column="spot_id" jdbcType="INTEGER" property="spotId" />
+    <result column="spot_name" jdbcType="VARCHAR" property="spotName" />
+    <result column="spot_desc" jdbcType="VARCHAR" property="spotDesc" />
+    <result column="address" jdbcType="VARCHAR" property="address" />
+    <result column="latitude" jdbcType="DECIMAL" property="latitude" />
+    <result column="longitude" jdbcType="DECIMAL" property="longitude" />
+    <result column="cover_img" jdbcType="VARCHAR" property="coverImg" />
+    <result column="detail_img" jdbcType="VARCHAR" property="detailImg" />
+    <result column="ticket_price" jdbcType="DECIMAL" property="ticketPrice" />
+    <result column="open_time" jdbcType="VARCHAR" property="openTime" />
+    <result column="estimated_play_time" jdbcType="INTEGER" property="estimatedPlayTime" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    spot_id, spot_name, spot_desc, address, latitude, longitude, cover_img, detail_img, 
+    ticket_price, open_time, estimated_play_time,create_time, update_time, `status`
+  </sql>
+
+  <select id="countScenicSpot" parameterType="string" resultType="long">
+    select count(*)
+    from t_scenic_spot
+    <where>
+      <if test="key != null and key != ''">
+        (spot_name like concat('%',#{key},'%')
+         or spot_desc like concat('%',#{key},'%')
+                         or address like concat('%',#{key},'%'))
+      </if>
+    </where>
+  </select>
+
+  <select id="listScenicSpot" parameterType="map" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/>
+    from t_scenic_spot
+    <where>
+      <if test="key != null and key != ''">
+        (spot_name like concat('%',#{key},'%')
+        or spot_desc like concat('%',#{key},'%')
+        or address like concat('%',#{key},'%'))
+      </if>
+    </where>
+    limit #{offset},#{pageSize}
+  </select>
+
+  <!-- 按ID+预算筛选景点：开放状态、门票≤预算、按推荐度排序 -->
+  <select id="selectByIdsAndBudget" resultType="com.ppn.bishe.entity.TScenicSpot">
+    SELECT * FROM t_scenic_spot
+    WHERE spot_id IN
+    <foreach collection="scenicIds" item="id" open="(" separator="," close=")">
+      #{id}
+    </foreach>
+    AND status = 1  <!-- 1=开放状态 -->
+    AND (ticket_price IS NULL OR ticket_price &lt;= #{maxPrice})  <!-- 允许免门票景点 -->
+    ORDER BY ticket_price DESC  <!-- 优先选价格接近预算的（体验更好） -->
+    LIMIT #{limit}
+  </select>
+</mapper>

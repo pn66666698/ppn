@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.TCustomRequireMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.TCustomRequire">
+    <id column="require_id" jdbcType="INTEGER" property="requireId" />
+    <result column="user_id" jdbcType="INTEGER" property="userId" />
+    <result column="require_content" jdbcType="VARCHAR" property="requireContent" />
+    <result column="require_desc" jdbcType="VARCHAR" property="requireDesc" />
+    <result column="budget" jdbcType="DECIMAL" property="budget" />
+    <result column="travel_people" jdbcType="INTEGER" property="travelPeople" />
+    <result column="expect_days" jdbcType="INTEGER" property="expectDays" />
+    <result column="prefer_type" jdbcType="VARCHAR" property="preferType" />
+    <result column="contact_phone" jdbcType="VARCHAR" property="contactPhone" />
+    <result column="status" jdbcType="OTHER" property="status" />
+    <result column="handler_id" jdbcType="INTEGER" property="handlerId" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    require_id, user_id, require_content, require_desc, budget, travel_people, expect_days, 
+    prefer_type, contact_phone, `status`, handler_id, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_custom_require
+    where require_id = #{requireId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from t_custom_require
+    where require_id = #{requireId,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="require_id" keyProperty="requireId" parameterType="com.ppn.bishe.entity.TCustomRequire" useGeneratedKeys="true">
+    insert into t_custom_require (user_id, require_content, require_desc, 
+      budget, travel_people, expect_days, 
+      prefer_type, contact_phone, `status`, 
+      handler_id, create_time, update_time
+      )
+    values (#{userId,jdbcType=INTEGER}, #{requireContent,jdbcType=VARCHAR}, #{requireDesc,jdbcType=VARCHAR}, 
+      #{budget,jdbcType=DECIMAL}, #{travelPeople,jdbcType=INTEGER}, #{expectDays,jdbcType=INTEGER}, 
+      #{preferType,jdbcType=VARCHAR}, #{contactPhone,jdbcType=VARCHAR}, #{status,jdbcType=OTHER}, 
+      #{handlerId,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="require_id" keyProperty="requireId" parameterType="com.ppn.bishe.entity.TCustomRequire" useGeneratedKeys="true">
+    insert into t_custom_require
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="requireContent != null">
+        require_content,
+      </if>
+      <if test="requireDesc != null">
+        require_desc,
+      </if>
+      <if test="budget != null">
+        budget,
+      </if>
+      <if test="travelPeople != null">
+        travel_people,
+      </if>
+      <if test="expectDays != null">
+        expect_days,
+      </if>
+      <if test="preferType != null">
+        prefer_type,
+      </if>
+      <if test="contactPhone != null">
+        contact_phone,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+      <if test="handlerId != null">
+        handler_id,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        #{userId,jdbcType=INTEGER},
+      </if>
+      <if test="requireContent != null">
+        #{requireContent,jdbcType=VARCHAR},
+      </if>
+      <if test="requireDesc != null">
+        #{requireDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="budget != null">
+        #{budget,jdbcType=DECIMAL},
+      </if>
+      <if test="travelPeople != null">
+        #{travelPeople,jdbcType=INTEGER},
+      </if>
+      <if test="expectDays != null">
+        #{expectDays,jdbcType=INTEGER},
+      </if>
+      <if test="preferType != null">
+        #{preferType,jdbcType=VARCHAR},
+      </if>
+      <if test="contactPhone != null">
+        #{contactPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=OTHER},
+      </if>
+      <if test="handlerId != null">
+        #{handlerId,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.TCustomRequire">
+    update t_custom_require
+    <set>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=INTEGER},
+      </if>
+      <if test="requireContent != null">
+        require_content = #{requireContent,jdbcType=VARCHAR},
+      </if>
+      <if test="requireDesc != null">
+        require_desc = #{requireDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="budget != null">
+        budget = #{budget,jdbcType=DECIMAL},
+      </if>
+      <if test="travelPeople != null">
+        travel_people = #{travelPeople,jdbcType=INTEGER},
+      </if>
+      <if test="expectDays != null">
+        expect_days = #{expectDays,jdbcType=INTEGER},
+      </if>
+      <if test="preferType != null">
+        prefer_type = #{preferType,jdbcType=VARCHAR},
+      </if>
+      <if test="contactPhone != null">
+        contact_phone = #{contactPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=OTHER},
+      </if>
+      <if test="handlerId != null">
+        handler_id = #{handlerId,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where require_id = #{requireId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.TCustomRequire">
+    update t_custom_require
+    set user_id = #{userId,jdbcType=INTEGER},
+      require_content = #{requireContent,jdbcType=VARCHAR},
+      require_desc = #{requireDesc,jdbcType=VARCHAR},
+      budget = #{budget,jdbcType=DECIMAL},
+      travel_people = #{travelPeople,jdbcType=INTEGER},
+      expect_days = #{expectDays,jdbcType=INTEGER},
+      prefer_type = #{preferType,jdbcType=VARCHAR},
+      contact_phone = #{contactPhone,jdbcType=VARCHAR},
+      `status` = #{status,jdbcType=OTHER},
+      handler_id = #{handlerId,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where require_id = #{requireId,jdbcType=INTEGER}
+  </update>
+
+  <!-- 1. 修复 countByCondition：调整条件顺序 + 修正 parameterType -->
+  <select id="countByCondition" parameterType="map" resultType="long">
+    select count(*)
+    from t_custom_require
+    <where>
+      <!-- 固定条件：user_id 放在前面，无多余 and -->
+      user_id = #{userId}
+      <!-- 动态条件：key 不为空时，前面加 and，where 会自动处理 -->
+      <if test="key != null and key != ''">
+        and (require_content like concat('%',#{key},'%')
+        or require_desc like concat('%',#{key},'%')
+        or `status` like concat('%',#{key},'%'))
+      </if>
+    </where>
+  </select>
+
+  <!-- 2. 修复 selectByPage：调整条件顺序 + 保证 order by 在 limit 前面（规范） -->
+  <select id="selectByPage" parameterType="map" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/>
+    from t_custom_require
+    <where>
+      <!-- 固定条件在前 -->
+      user_id = #{userId}
+      <!-- 动态条件在后，加 and -->
+      <if test="key != null and key != ''">
+        and (require_content like concat('%',#{key},'%')
+        or require_desc like concat('%',#{key},'%')
+        or `status` like concat('%',#{key},'%'))
+      </if>
+    </where>
+    <!-- 规范写法：order by 在 limit 前面（MySQL 支持 limit 在前，但 order by 在前更清晰） -->
+    order by update_time desc
+    limit #{offset},#{pageSize}
+  </select>
+</mapper>

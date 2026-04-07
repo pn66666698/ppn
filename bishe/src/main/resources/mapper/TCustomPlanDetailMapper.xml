@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.TCustomPlanDetailMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.TCustomPlanDetail">
+    <id column="detail_id" jdbcType="INTEGER" property="detailId" />
+    <result column="plan_id" jdbcType="INTEGER" property="planId" />
+    <result column="day_num" jdbcType="INTEGER" property="dayNum" />
+    <result column="time_period" jdbcType="VARCHAR" property="timePeriod" />
+    <result column="scenic_id" jdbcType="INTEGER" property="scenicId" />
+    <result column="hotel_id" jdbcType="INTEGER" property="hotelId" />
+    <result column="food_id" jdbcType="INTEGER" property="foodId" />
+    <result column="content" jdbcType="VARCHAR" property="content" />
+    <result column="cost" jdbcType="DECIMAL" property="cost" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    detail_id, plan_id, day_num, time_period, scenic_id, hotel_id, food_id, content, 
+    cost
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_custom_plan_detail
+    where detail_id = #{detailId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from t_custom_plan_detail
+    where detail_id = #{detailId,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="detail_id" keyProperty="detailId" parameterType="com.ppn.bishe.entity.TCustomPlanDetail" useGeneratedKeys="true">
+    insert into t_custom_plan_detail (plan_id, day_num, time_period, 
+      scenic_id, hotel_id, food_id, 
+      content, cost)
+    values (#{planId,jdbcType=INTEGER}, #{dayNum,jdbcType=INTEGER}, #{timePeriod,jdbcType=VARCHAR}, 
+      #{scenicId,jdbcType=INTEGER}, #{hotelId,jdbcType=INTEGER}, #{foodId,jdbcType=INTEGER}, 
+      #{content,jdbcType=VARCHAR}, #{cost,jdbcType=DECIMAL})
+  </insert>
+  <insert id="insertSelective" keyColumn="detail_id" keyProperty="detailId" parameterType="com.ppn.bishe.entity.TCustomPlanDetail" useGeneratedKeys="true">
+    insert into t_custom_plan_detail
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="planId != null">
+        plan_id,
+      </if>
+      <if test="dayNum != null">
+        day_num,
+      </if>
+      <if test="timePeriod != null">
+        time_period,
+      </if>
+      <if test="scenicId != null">
+        scenic_id,
+      </if>
+      <if test="hotelId != null">
+        hotel_id,
+      </if>
+      <if test="foodId != null">
+        food_id,
+      </if>
+      <if test="content != null">
+        content,
+      </if>
+      <if test="cost != null">
+        cost,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="planId != null">
+        #{planId,jdbcType=INTEGER},
+      </if>
+      <if test="dayNum != null">
+        #{dayNum,jdbcType=INTEGER},
+      </if>
+      <if test="timePeriod != null">
+        #{timePeriod,jdbcType=VARCHAR},
+      </if>
+      <if test="scenicId != null">
+        #{scenicId,jdbcType=INTEGER},
+      </if>
+      <if test="hotelId != null">
+        #{hotelId,jdbcType=INTEGER},
+      </if>
+      <if test="foodId != null">
+        #{foodId,jdbcType=INTEGER},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="cost != null">
+        #{cost,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.TCustomPlanDetail">
+    update t_custom_plan_detail
+    <set>
+      <if test="planId != null">
+        plan_id = #{planId,jdbcType=INTEGER},
+      </if>
+      <if test="dayNum != null">
+        day_num = #{dayNum,jdbcType=INTEGER},
+      </if>
+      <if test="timePeriod != null">
+        time_period = #{timePeriod,jdbcType=VARCHAR},
+      </if>
+      <if test="scenicId != null">
+        scenic_id = #{scenicId,jdbcType=INTEGER},
+      </if>
+      <if test="hotelId != null">
+        hotel_id = #{hotelId,jdbcType=INTEGER},
+      </if>
+      <if test="foodId != null">
+        food_id = #{foodId,jdbcType=INTEGER},
+      </if>
+      <if test="content != null">
+        content = #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="cost != null">
+        cost = #{cost,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where detail_id = #{detailId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.TCustomPlanDetail">
+    update t_custom_plan_detail
+    set plan_id = #{planId,jdbcType=INTEGER},
+      day_num = #{dayNum,jdbcType=INTEGER},
+      time_period = #{timePeriod,jdbcType=VARCHAR},
+      scenic_id = #{scenicId,jdbcType=INTEGER},
+      hotel_id = #{hotelId,jdbcType=INTEGER},
+      food_id = #{foodId,jdbcType=INTEGER},
+      content = #{content,jdbcType=VARCHAR},
+      cost = #{cost,jdbcType=DECIMAL}
+    where detail_id = #{detailId,jdbcType=INTEGER}
+  </update>
+
+
+</mapper>

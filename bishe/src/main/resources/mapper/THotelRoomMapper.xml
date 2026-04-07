@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.THotelRoomMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.THotelRoom">
+    <id column="room_id" jdbcType="INTEGER" property="roomId" />
+    <result column="hotel_id" jdbcType="INTEGER" property="hotelId" />
+    <result column="room_name" jdbcType="VARCHAR" property="roomName" />
+    <result column="area" jdbcType="DECIMAL" property="area" />
+    <result column="bed_type" jdbcType="VARCHAR" property="bedType" />
+    <result column="price" jdbcType="DECIMAL" property="price" />
+    <result column="stock" jdbcType="INTEGER" property="stock" />
+    <result column="facilities" jdbcType="VARCHAR" property="facilities" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    room_id, hotel_id, room_name, area, bed_type, price, stock, facilities, create_time, 
+    update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_hotel_room
+    where room_id = #{roomId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from t_hotel_room
+    where room_id = #{roomId,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="room_id" keyProperty="roomId" parameterType="com.ppn.bishe.entity.THotelRoom" useGeneratedKeys="true">
+    insert into t_hotel_room (hotel_id, room_name, area, 
+      bed_type, price, stock, 
+      facilities, create_time, update_time,img
+      )
+    values (#{hotelId,jdbcType=INTEGER}, #{roomName,jdbcType=VARCHAR}, #{area,jdbcType=DECIMAL}, 
+      #{bedType,jdbcType=VARCHAR}, #{price,jdbcType=DECIMAL}, #{stock,jdbcType=INTEGER}, 
+      #{facilities,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP},
+            #{img,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="room_id" keyProperty="roomId" parameterType="com.ppn.bishe.entity.THotelRoom" useGeneratedKeys="true">
+    insert into t_hotel_room
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="hotelId != null">
+        hotel_id,
+      </if>
+      <if test="roomName != null">
+        room_name,
+      </if>
+      <if test="area != null">
+        area,
+      </if>
+      <if test="bedType != null">
+        bed_type,
+      </if>
+      <if test="price != null">
+        price,
+      </if>
+      <if test="stock != null">
+        stock,
+      </if>
+      <if test="facilities != null">
+        facilities,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="hotelId != null">
+        #{hotelId,jdbcType=INTEGER},
+      </if>
+      <if test="roomName != null">
+        #{roomName,jdbcType=VARCHAR},
+      </if>
+      <if test="area != null">
+        #{area,jdbcType=DECIMAL},
+      </if>
+      <if test="bedType != null">
+        #{bedType,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="stock != null">
+        #{stock,jdbcType=INTEGER},
+      </if>
+      <if test="facilities != null">
+        #{facilities,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.THotelRoom">
+    update t_hotel_room
+    <set>
+      <if test="hotelId != null">
+        hotel_id = #{hotelId,jdbcType=INTEGER},
+      </if>
+      <if test="roomName != null">
+        room_name = #{roomName,jdbcType=VARCHAR},
+      </if>
+      <if test="area != null">
+        area = #{area,jdbcType=DECIMAL},
+      </if>
+      <if test="bedType != null">
+        bed_type = #{bedType,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        price = #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="stock != null">
+        stock = #{stock,jdbcType=INTEGER},
+      </if>
+      <if test="facilities != null">
+        facilities = #{facilities,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where room_id = #{roomId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.THotelRoom">
+    update t_hotel_room
+    set hotel_id = #{hotelId,jdbcType=INTEGER},
+      room_name = #{roomName,jdbcType=VARCHAR},
+      area = #{area,jdbcType=DECIMAL},
+      bed_type = #{bedType,jdbcType=VARCHAR},
+      price = #{price,jdbcType=DECIMAL},
+      stock = #{stock,jdbcType=INTEGER},
+      facilities = #{facilities,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where room_id = #{roomId,jdbcType=INTEGER}
+  </update>
+
+  <!-- 分页查询房型列表 -->
+  <select id="selectRoomPage" resultType="com.ppn.bishe.entity.THotelRoom">
+    SELECT
+    room_id, hotel_id, room_name, area, bed_type,
+    price, stock, facilities, create_time, update_time,img
+    FROM t_hotel_room
+    WHERE hotel_id = #{hotelId}
+    <!-- 关键字搜索条件 -->
+    <if test="key != null and key != ''">
+      AND (
+      room_name LIKE CONCAT('%', #{key}, '%')
+      OR facilities LIKE CONCAT('%', #{key}, '%')
+      )
+    </if>
+    <!-- 排序 -->
+    ORDER BY create_time DESC
+    <!-- 分页 -->
+    LIMIT #{offset}, #{pageSize}
+  </select>
+
+  <!-- 查询总条数 -->
+  <select id="selectRoomTotal" resultType="java.lang.Long">
+    SELECT COUNT(*)
+    FROM t_hotel_room
+    WHERE hotel_id = #{hotelId}
+    <!-- 关键字搜索条件（与列表查询保持一致） -->
+    <if test="key != null and key != ''">
+      AND (
+      room_name LIKE CONCAT('%', #{key}, '%')
+      OR facilities LIKE CONCAT('%', #{key}, '%')
+      )
+    </if>
+  </select>
+  <!-- 原子扣减库存：仅库存足够时才更新，返回影响行数 -->
+  <update id="deductRoomStock">
+    UPDATE t_hotel_room
+    SET
+      stock = stock - #{roomNum},  -- 库存扣减
+      update_time = CURRENT_TIMESTAMP  -- 更新时间戳
+    WHERE
+      room_id = #{roomId}  -- 锁定当前房型行（行锁）
+      AND stock >= #{roomNum}  -- 库存充足才执行（核心条件，避免超卖）
+  </update>
+
+
+  <!-- 原子增加库存：取消订单时恢复 -->
+  <update id="increaseRoomStock">
+    UPDATE t_hotel_room
+    SET
+      stock = stock + #{roomNum},  -- 库存 += 订单房间数
+      update_time = CURRENT_TIMESTAMP  -- 更新时间戳
+    WHERE
+      room_id = #{roomId}  -- 锁定当前房型（行锁，避免并发问题）
+  </update>
+</mapper>

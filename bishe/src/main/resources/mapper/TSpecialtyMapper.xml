@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.TSpecialtyMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.TSpecialty">
+    <id column="specialty_id" jdbcType="INTEGER" property="specialtyId" />
+    <result column="specialty_name" jdbcType="VARCHAR" property="specialtyName" />
+    <result column="specialty_desc" jdbcType="VARCHAR" property="specialtyDesc" />
+    <result column="address" jdbcType="VARCHAR" property="address" />
+    <result column="cover_img" jdbcType="VARCHAR" property="coverImg" />
+    <result column="detail_img" jdbcType="VARCHAR" property="detailImg" />
+    <result column="price" jdbcType="DECIMAL" property="price" />
+    <result column="seller_id" jdbcType="INTEGER" property="sellerId" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    specialty_id, specialty_name, specialty_desc, address, cover_img, detail_img, price, 
+    seller_id, create_time, update_time, `status`
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_specialty
+    where specialty_id = #{specialtyId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from t_specialty
+    where specialty_id = #{specialtyId,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="specialty_id" keyProperty="specialtyId" parameterType="com.ppn.bishe.entity.TSpecialty" useGeneratedKeys="true">
+    insert into t_specialty (specialty_name, specialty_desc, address, 
+      cover_img, detail_img, price, 
+      seller_id, create_time, update_time, 
+      `status`)
+    values (#{specialtyName,jdbcType=VARCHAR}, #{specialtyDesc,jdbcType=VARCHAR}, #{address,jdbcType=VARCHAR}, 
+      #{coverImg,jdbcType=VARCHAR}, #{detailImg,jdbcType=VARCHAR}, #{price,jdbcType=DECIMAL}, 
+      #{sellerId,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, 
+      #{status,jdbcType=TINYINT})
+  </insert>
+  <insert id="insertSelective" keyColumn="specialty_id" keyProperty="specialtyId" parameterType="com.ppn.bishe.entity.TSpecialty" useGeneratedKeys="true">
+    insert into t_specialty
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="specialtyName != null">
+        specialty_name,
+      </if>
+      <if test="specialtyDesc != null">
+        specialty_desc,
+      </if>
+      <if test="address != null">
+        address,
+      </if>
+      <if test="coverImg != null">
+        cover_img,
+      </if>
+      <if test="detailImg != null">
+        detail_img,
+      </if>
+      <if test="price != null">
+        price,
+      </if>
+      <if test="sellerId != null">
+        seller_id,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="specialtyName != null">
+        #{specialtyName,jdbcType=VARCHAR},
+      </if>
+      <if test="specialtyDesc != null">
+        #{specialtyDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="coverImg != null">
+        #{coverImg,jdbcType=VARCHAR},
+      </if>
+      <if test="detailImg != null">
+        #{detailImg,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="sellerId != null">
+        #{sellerId,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.TSpecialty">
+    update t_specialty
+    <set>
+      <if test="specialtyName != null">
+        specialty_name = #{specialtyName,jdbcType=VARCHAR},
+      </if>
+      <if test="specialtyDesc != null">
+        specialty_desc = #{specialtyDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        address = #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="coverImg != null">
+        cover_img = #{coverImg,jdbcType=VARCHAR},
+      </if>
+      <if test="detailImg != null">
+        detail_img = #{detailImg,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        price = #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="sellerId != null">
+        seller_id = #{sellerId,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=TINYINT},
+      </if>
+    </set>
+    where specialty_id = #{specialtyId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.TSpecialty">
+    update t_specialty
+    set specialty_name = #{specialtyName,jdbcType=VARCHAR},
+      specialty_desc = #{specialtyDesc,jdbcType=VARCHAR},
+      address = #{address,jdbcType=VARCHAR},
+      cover_img = #{coverImg,jdbcType=VARCHAR},
+      detail_img = #{detailImg,jdbcType=VARCHAR},
+      price = #{price,jdbcType=DECIMAL},
+      seller_id = #{sellerId,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      `status` = #{status,jdbcType=TINYINT}
+    where specialty_id = #{specialtyId,jdbcType=INTEGER}
+  </update>
+
+  <select id="countSpecialty" parameterType="string" resultType="long">
+    select count(*) from t_specialty
+    <where>
+      <if test="key != null and key != ''">
+        (specialty_name like concat('%',#{key},'%')
+         or specialty_desc like concat('%',#{key},'%')
+                         or address like concat('%',#{key},'%'))
+
+      </if>
+    </where>
+  </select>
+
+  <select id="listSpecialty" parameterType="map" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/>
+    from t_specialty
+    <where>
+      <if test="key != null and key != ''">
+        (specialty_name like concat('%',#{key},'%')
+        or specialty_desc like concat('%',#{key},'%')
+        or address like concat('%',#{key},'%'))
+
+      </if>
+    </where>
+    limit #{offset},#{pageSize}
+  </select>
+</mapper>

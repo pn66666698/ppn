@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.TTravelTagMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.TTravelTag">
+    <id column="tag_id" jdbcType="INTEGER" property="tagId" />
+    <result column="tag_name" jdbcType="VARCHAR" property="tagName" />
+    <result column="tag_type" jdbcType="VARCHAR" property="tagType" />
+    <result column="tag_desc" jdbcType="VARCHAR" property="tagDesc" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    tag_id, tag_name, tag_type, tag_desc
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_travel_tag
+    where tag_id = #{tagId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from t_travel_tag
+    where tag_id = #{tagId,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="tag_id" keyProperty="tagId" parameterType="com.ppn.bishe.entity.TTravelTag" useGeneratedKeys="true">
+    insert into t_travel_tag (tag_name, tag_type, tag_desc
+      )
+    values (#{tagName,jdbcType=VARCHAR}, #{tagType,jdbcType=VARCHAR}, #{tagDesc,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="tag_id" keyProperty="tagId" parameterType="com.ppn.bishe.entity.TTravelTag" useGeneratedKeys="true">
+    insert into t_travel_tag
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="tagName != null">
+        tag_name,
+      </if>
+      <if test="tagType != null">
+        tag_type,
+      </if>
+      <if test="tagDesc != null">
+        tag_desc,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="tagName != null">
+        #{tagName,jdbcType=VARCHAR},
+      </if>
+      <if test="tagType != null">
+        #{tagType,jdbcType=VARCHAR},
+      </if>
+      <if test="tagDesc != null">
+        #{tagDesc,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.TTravelTag">
+    update t_travel_tag
+    <set>
+      <if test="tagName != null">
+        tag_name = #{tagName,jdbcType=VARCHAR},
+      </if>
+      <if test="tagType != null">
+        tag_type = #{tagType,jdbcType=VARCHAR},
+      </if>
+      <if test="tagDesc != null">
+        tag_desc = #{tagDesc,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where tag_id = #{tagId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.TTravelTag">
+    update t_travel_tag
+    set tag_name = #{tagName,jdbcType=VARCHAR},
+      tag_type = #{tagType,jdbcType=VARCHAR},
+      tag_desc = #{tagDesc,jdbcType=VARCHAR}
+    where tag_id = #{tagId,jdbcType=INTEGER}
+  </update>
+
+  <!-- TTravelTagMapper.xml -->
+  <select id="selectTagPage" resultType="com.ppn.bishe.entity.TTravelTag">
+    SELECT
+    tag_id as tagId,
+    tag_name as tagName,
+    tag_type as tagType,
+    tag_desc as tagDesc
+    FROM t_travel_tag
+    <where>
+      <!-- 按类型筛选 -->
+      <if test="tagType != null and tagType != ''">
+        AND tag_type = #{tagType}
+      </if>
+      <!-- 按名称搜索 -->
+      <if test="keyword != null and keyword != ''">
+        AND tag_name LIKE CONCAT('%', #{keyword}, '%')
+      </if>
+    </where>
+    ORDER BY tag_id DESC
+    LIMIT #{offset}, #{pageSize}
+  </select>
+
+  <select id="countTagPage" resultType="java.lang.Long">
+    SELECT COUNT(*) FROM t_travel_tag
+    <where>
+      <if test="tagType != null and tagType != ''">
+        AND tag_type = #{tagType}
+      </if>
+      <if test="keyword != null and keyword != ''">
+        AND tag_name LIKE CONCAT('%', #{keyword}, '%')
+      </if>
+    </where>
+  </select>
+
+
+  <!-- 查询热门标签（按关联数量排序） -->
+  <select id="selectHotTags" resultType="com.ppn.bishe.vo.TravelTagVO">
+    SELECT
+      t.tag_id as tagId,
+      t.tag_name as tagName,
+      t.tag_type as tagType,
+      t.tag_desc as tagDesc
+    FROM t_travel_tag t
+           LEFT JOIN t_resource_tag rt ON t.tag_id = rt.tag_id
+    WHERE t.tag_type = #{tagType}
+    GROUP BY t.tag_id
+    ORDER BY COUNT(rt.resource_id) DESC
+    LIMIT #{limit}
+  </select>
+
+
+  <!-- 1. 批量查询标签：根据标签ID列表 -->
+  <select id="selectTagsByIds" resultType="com.ppn.bishe.entity.TTravelTag">
+    SELECT tag_id, tag_name, tag_type, tag_desc
+    FROM t_travel_tag
+    WHERE tag_id IN
+    <foreach collection="tagIds" item="tagId" open="(" separator="," close=")">
+      #{tagId}
+    </foreach>
+  </select>
+
+  <!-- 2. 批量查询指定类型的有效标签：过滤类型不匹配的标签 -->
+  <select id="selectValidTagsByType" resultType="com.ppn.bishe.entity.TTravelTag">
+    SELECT tag_id, tag_name, tag_type, tag_desc
+    FROM t_travel_tag
+    WHERE tag_id IN
+    <foreach collection="tagIds" item="tagId" open="(" separator="," close=")">
+      #{tagId}
+    </foreach>
+    AND tag_type = #{tagType}  <!-- 只保留类型匹配的标签 -->
+  </select>
+
+  <select id="selectByResourceId" resultMap="BaseResultMap" parameterType="integer">
+    select t.*
+        from t_travel_tag t,t_resource_tag rt
+    where t.tag_id = rt.tag_id
+    and rt.resource_id = #{resourceId}
+  </select>
+
+</mapper>

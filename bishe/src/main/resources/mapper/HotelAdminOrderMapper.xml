@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.AdminHotelOrderMapper">
+
+    <select id="countByCondition" parameterType="string" resultType="long">
+        select count(*)
+        FROM
+            t_hotel_order o
+                LEFT JOIN t_user u ON o.user_id = u.user_id
+                LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+                LEFT JOIN t_hotel_merchant m ON h.merchant_id = m.merchant_id
+        <where>
+            <if test="key != null">
+                (o.order_no LIKE CONCAT('%', #{key}, '%')
+                OR u.nickname LIKE CONCAT('%', #{key}, '%')
+                OR h.hotel_name LIKE CONCAT('%', #{key}, '%')
+                OR m.merchant_name LIKE CONCAT('%', #{key}, '%'))
+            </if>
+        </where>
+        ORDER BY
+            o.create_time DESC;
+    </select>
+
+    <select id="queryByPage" parameterType="map" resultType="com.ppn.bishe.dto.AdminHotelOrderDTO">
+        SELECT
+            o.order_id AS orderId,
+            o.order_no AS orderNo,
+            o.check_in_time AS checkInTime,
+            o.check_out_time AS checkOutTime,
+            o.room_type AS roomType,
+            o.room_num AS roomNum,
+            o.total_price AS totalPrice,
+            o.order_status AS orderStatus,
+            o.contact_name AS contactName,
+            o.contact_phone AS contactPhone,
+            o.create_time AS createTime,
+            o.pay_time AS payTime,
+            u.user_id AS userId,
+            u.nickname AS userNickname,
+            u.phone AS userPhone,
+            h.hotel_id AS hotelId,
+            h.hotel_name AS hotelName,
+            h.address AS hotelAddress,
+            h.star_level AS hotelStarLevel,
+            h.phone AS hotelPhone,
+            m.merchant_id AS merchantId,
+            m.merchant_name AS merchantName,
+            m.contact_person AS merchantContactPerson,
+            m.contact_phone AS merchantContactPhone
+        FROM
+            t_hotel_order o
+                LEFT JOIN t_user u ON o.user_id = u.user_id
+                LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+                LEFT JOIN t_hotel_merchant m ON h.merchant_id = m.merchant_id
+        <where>
+            <if test="key != null">
+                (o.order_no LIKE CONCAT('%', #{key}, '%')
+                OR u.nickname LIKE CONCAT('%', #{key}, '%')
+                OR h.hotel_name LIKE CONCAT('%', #{key}, '%')
+                OR m.merchant_name LIKE CONCAT('%', #{key}, '%'))
+            </if>
+        </where>
+        ORDER BY
+            o.create_time DESC
+        limit #{offset}, #{pageSize}
+    </select>
+
+    <select id="getDetail" parameterType="integer" resultType="com.ppn.bishe.dto.AdminHotelOrderDTO">
+        SELECT
+        o.order_id AS orderId,
+        o.order_no AS orderNo,
+        o.check_in_time AS checkInTime,
+        o.check_out_time AS checkOutTime,
+        o.room_type AS roomType,
+        o.room_num AS roomNum,
+        o.total_price AS totalPrice,
+        o.order_status AS orderStatus,
+        o.contact_name AS contactName,
+        o.contact_phone AS contactPhone,
+        o.create_time AS createTime,
+        o.pay_time AS payTime,
+        u.user_id AS userId,
+        u.nickname AS userNickname,
+        u.phone AS userPhone,
+        h.hotel_id AS hotelId,
+        h.hotel_name AS hotelName,
+        h.address AS hotelAddress,
+        h.star_level AS hotelStarLevel,
+        h.phone AS hotelPhone,
+        m.merchant_id AS merchantId,
+        m.merchant_name AS merchantName,
+        m.contact_person AS merchantContactPerson,
+        m.contact_phone AS merchantContactPhone
+        FROM
+        t_hotel_order o
+        LEFT JOIN t_user u ON o.user_id = u.user_id
+        LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+        LEFT JOIN t_hotel_merchant m ON h.merchant_id = m.merchant_id
+        where o.order_id = #{orderId}
+        ORDER BY
+        o.create_time DESC
+    </select>
+
+
+
+</mapper>

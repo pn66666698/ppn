@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.AdminTravelOrderMapper">
+
+
+    <select id="countByCondition" parameterType="string" resultType="long">
+        select count(*)
+        FROM t_travel_order o
+                 LEFT JOIN t_user u ON o.user_id = u.user_id
+                 LEFT JOIN t_travel_route r ON o.route_id = r.route_id
+                 LEFT JOIN t_hotel_merchant m ON r.seller_id = m.merchant_id
+        <where>
+            <if test="key != null">
+                (o.order_no LIKE CONCAT('%', #{key}, '%')
+                OR u.nickname LIKE CONCAT('%', #{key}, '%')
+                OR r.route_name LIKE CONCAT('%', #{key}, '%')
+                OR m.merchant_name LIKE CONCAT('%', #{key}, '%'))
+            </if>
+        </where>
+    </select>
+
+    <select id="queryPage" parameterType="map" resultType="com.ppn.bishe.dto.TravelOrderDTO">
+        SELECT
+            o.order_id,
+            o.order_no,
+            o.total_price,
+            o.order_status,
+            o.contact_name,
+            o.contact_phone,
+            o.create_time,
+            o.pay_time,
+            u.user_id,
+            u.nickname as user_nickname,
+            u.phone as user_phone,
+            r.route_name,
+            r.duration,
+            r.start_place,
+            r.end_place,
+            m.merchant_name
+        FROM t_travel_order o
+                 LEFT JOIN t_user u ON o.user_id = u.user_id
+                 LEFT JOIN t_travel_route r ON o.route_id = r.route_id
+                 LEFT JOIN t_hotel_merchant m ON r.seller_id = m.merchant_id
+        <where>
+            <if test="key != null and key != ''">
+                (o.order_no LIKE CONCAT('%', #{key}, '%')
+                OR u.nickname LIKE CONCAT('%', #{key}, '%')
+                OR r.route_name LIKE CONCAT('%', #{key}, '%')
+                OR m.merchant_name LIKE CONCAT('%', #{key}, '%'))
+            </if>
+        </where>
+        ORDER BY o.create_time DESC
+        limit #{offset}, #{pageSize}
+    </select>
+
+
+    <select id="selectOrderDetailById" parameterType="integer" resultType="com.ppn.bishe.dto.AdminTravelOrderDetailDTO">
+        SELECT
+            -- 订单信息
+            o.order_id,
+            o.order_no,
+            o.total_price,
+            o.order_status,
+            o.contact_name,
+            o.contact_phone,
+            o.create_time,
+            o.pay_time,
+            o.travelers,
+
+            -- 用户信息
+            u.user_id,
+            u.nickname as user_nickname,
+            u.phone as user_phone,
+            u.email as user_email,
+            u.avatar as user_avatar,
+
+
+            r.route_id,
+            r.route_name,
+            r.route_desc,
+            r.price as route_price,
+            r.duration,
+            r.start_place,
+            r.end_place,
+            r.departure_time,
+            r.cover_img,
+            r.detail_img,
+
+
+            m.merchant_id,
+            m.merchant_name,
+            m.contact_person as merchant_contact_person,
+            m.contact_phone as merchant_contact_phone
+
+        FROM t_travel_order o
+                 LEFT JOIN t_user u ON o.user_id = u.user_id
+                 LEFT JOIN t_travel_route r ON o.route_id = r.route_id
+                 LEFT JOIN t_hotel_merchant m ON r.seller_id = m.merchant_id
+        WHERE o.order_id = #{orderId}
+    </select>
+
+</mapper>

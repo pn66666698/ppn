@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.TResourceTagMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.TResourceTag">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="resource_type" jdbcType="VARCHAR" property="resourceType" />
+    <result column="resource_id" jdbcType="INTEGER" property="resourceId" />
+    <result column="tag_id" jdbcType="INTEGER" property="tagId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, resource_type, resource_id, tag_id
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_resource_tag
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from t_resource_tag
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.ppn.bishe.entity.TResourceTag" useGeneratedKeys="true">
+    insert into t_resource_tag (resource_type, resource_id, tag_id
+      )
+    values (#{resourceType,jdbcType=VARCHAR}, #{resourceId,jdbcType=INTEGER}, #{tagId,jdbcType=INTEGER}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.ppn.bishe.entity.TResourceTag" useGeneratedKeys="true">
+    insert into t_resource_tag
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="resourceType != null">
+        resource_type,
+      </if>
+      <if test="resourceId != null">
+        resource_id,
+      </if>
+      <if test="tagId != null">
+        tag_id,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="resourceType != null">
+        #{resourceType,jdbcType=VARCHAR},
+      </if>
+      <if test="resourceId != null">
+        #{resourceId,jdbcType=INTEGER},
+      </if>
+      <if test="tagId != null">
+        #{tagId,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.TResourceTag">
+    update t_resource_tag
+    <set>
+      <if test="resourceType != null">
+        resource_type = #{resourceType,jdbcType=VARCHAR},
+      </if>
+      <if test="resourceId != null">
+        resource_id = #{resourceId,jdbcType=INTEGER},
+      </if>
+      <if test="tagId != null">
+        tag_id = #{tagId,jdbcType=INTEGER},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.TResourceTag">
+    update t_resource_tag
+    set resource_type = #{resourceType,jdbcType=VARCHAR},
+      resource_id = #{resourceId,jdbcType=INTEGER},
+      tag_id = #{tagId,jdbcType=INTEGER}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+
+
+  <!-- 1. 删除旧关联：根据资源类型+资源ID -->
+  <delete id="deleteOldRelations">
+    DELETE FROM t_resource_tag
+    WHERE resource_type = #{resourceType}
+      AND resource_id = #{resourceId}
+  </delete>
+
+  <!-- 2. 批量插入新关联：避免重复（依赖数据库唯一索引 uk_resource_tag） -->
+  <insert id="batchInsertRelations">
+    INSERT IGNORE INTO t_resource_tag (resource_type, resource_id, tag_id)
+    VALUES
+    <foreach collection="list" item="item" separator=",">
+      (#{item.resourceType}, #{item.resourceId}, #{item.tagId})
+    </foreach>
+  </insert>
+  <!-- 批量删除 -->
+
+  <delete id="deleteTags" parameterType="list">
+    delete from t_resource_tag where tag_id in
+    <foreach item="tagId" collection="bindTagIds" separator="," open="(" close=")">
+      #{tagId}
+    </foreach>
+  </delete>
+
+  <!-- 根据标签查景点ID：关联t_travel_tag获取tag_id，再查景点资源 -->
+  <select id="selectScenicIdsByTags" resultType="java.lang.Integer">
+    SELECT rt.resource_id
+    FROM t_resource_tag rt
+    LEFT JOIN t_travel_tag tt ON rt.tag_id = tt.tag_id
+    WHERE rt.resource_type = 'scenic'  <!-- 仅景点有标签 -->
+    AND tt.tag_name IN
+    <foreach collection="tagNames" item="tag" open="(" separator="," close=")">
+      #{tag}
+    </foreach>
+
+  </select>
+
+</mapper>

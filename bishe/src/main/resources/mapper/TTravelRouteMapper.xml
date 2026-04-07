@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.TTravelRouteMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.TTravelRoute">
+    <id column="route_id" jdbcType="INTEGER" property="routeId" />
+    <result column="route_name" jdbcType="VARCHAR" property="routeName" />
+    <result column="route_desc" jdbcType="VARCHAR" property="routeDesc" />
+    <result column="price" jdbcType="DECIMAL" property="price" />
+    <result column="duration" jdbcType="VARCHAR" property="duration" />
+    <result column="cover_img" jdbcType="VARCHAR" property="coverImg" />
+    <result column="detail_img" jdbcType="VARCHAR" property="detailImg" />
+    <result column="start_place" jdbcType="VARCHAR" property="startPlace" />
+    <result column="end_place" jdbcType="VARCHAR" property="endPlace" />
+    <result column="departure_time" jdbcType="TIMESTAMP" property="departureTime" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="seller_id" jdbcType="INTEGER" property="sellerId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    route_id, route_name, route_desc, price, duration, cover_img, detail_img, start_place, 
+    end_place, departure_time, create_time, update_time, `status`, seller_id
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_travel_route
+    where route_id = #{routeId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from t_travel_route
+    where route_id = #{routeId,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="route_id" keyProperty="routeId" parameterType="com.ppn.bishe.entity.TTravelRoute" useGeneratedKeys="true">
+    insert into t_travel_route (route_name, route_desc, price, 
+      duration, cover_img, detail_img, 
+      start_place, end_place, departure_time, 
+      create_time, update_time, `status`, 
+      seller_id)
+    values (#{routeName,jdbcType=VARCHAR}, #{routeDesc,jdbcType=VARCHAR}, #{price,jdbcType=DECIMAL}, 
+      #{duration,jdbcType=VARCHAR}, #{coverImg,jdbcType=VARCHAR}, #{detailImg,jdbcType=VARCHAR}, 
+      #{startPlace,jdbcType=VARCHAR}, #{endPlace,jdbcType=VARCHAR}, #{departureTime,jdbcType=TIMESTAMP}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{status,jdbcType=TINYINT}, 
+      #{sellerId,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" keyColumn="route_id" keyProperty="routeId" parameterType="com.ppn.bishe.entity.TTravelRoute" useGeneratedKeys="true">
+    insert into t_travel_route
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="routeName != null">
+        route_name,
+      </if>
+      <if test="routeDesc != null">
+        route_desc,
+      </if>
+      <if test="price != null">
+        price,
+      </if>
+      <if test="duration != null">
+        duration,
+      </if>
+      <if test="coverImg != null">
+        cover_img,
+      </if>
+      <if test="detailImg != null">
+        detail_img,
+      </if>
+      <if test="startPlace != null">
+        start_place,
+      </if>
+      <if test="endPlace != null">
+        end_place,
+      </if>
+      <if test="departureTime != null">
+        departure_time,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+      <if test="sellerId != null">
+        seller_id,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="routeName != null">
+        #{routeName,jdbcType=VARCHAR},
+      </if>
+      <if test="routeDesc != null">
+        #{routeDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="duration != null">
+        #{duration,jdbcType=VARCHAR},
+      </if>
+      <if test="coverImg != null">
+        #{coverImg,jdbcType=VARCHAR},
+      </if>
+      <if test="detailImg != null">
+        #{detailImg,jdbcType=VARCHAR},
+      </if>
+      <if test="startPlace != null">
+        #{startPlace,jdbcType=VARCHAR},
+      </if>
+      <if test="endPlace != null">
+        #{endPlace,jdbcType=VARCHAR},
+      </if>
+      <if test="departureTime != null">
+        #{departureTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+      <if test="sellerId != null">
+        #{sellerId,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.TTravelRoute">
+    update t_travel_route
+    <set>
+      <if test="routeName != null">
+        route_name = #{routeName,jdbcType=VARCHAR},
+      </if>
+      <if test="routeDesc != null">
+        route_desc = #{routeDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        price = #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="duration != null">
+        duration = #{duration,jdbcType=VARCHAR},
+      </if>
+      <if test="coverImg != null">
+        cover_img = #{coverImg,jdbcType=VARCHAR},
+      </if>
+      <if test="detailImg != null">
+        detail_img = #{detailImg,jdbcType=VARCHAR},
+      </if>
+      <if test="startPlace != null">
+        start_place = #{startPlace,jdbcType=VARCHAR},
+      </if>
+      <if test="endPlace != null">
+        end_place = #{endPlace,jdbcType=VARCHAR},
+      </if>
+      <if test="departureTime != null">
+        departure_time = #{departureTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=TINYINT},
+      </if>
+      <if test="sellerId != null">
+        seller_id = #{sellerId,jdbcType=INTEGER},
+      </if>
+    </set>
+    where route_id = #{routeId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.TTravelRoute">
+    update t_travel_route
+    set route_name = #{routeName,jdbcType=VARCHAR},
+      route_desc = #{routeDesc,jdbcType=VARCHAR},
+      price = #{price,jdbcType=DECIMAL},
+      duration = #{duration,jdbcType=VARCHAR},
+      cover_img = #{coverImg,jdbcType=VARCHAR},
+      detail_img = #{detailImg,jdbcType=VARCHAR},
+      start_place = #{startPlace,jdbcType=VARCHAR},
+      end_place = #{endPlace,jdbcType=VARCHAR},
+      departure_time = #{departureTime,jdbcType=TIMESTAMP},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      `status` = #{status,jdbcType=TINYINT},
+      seller_id = #{sellerId,jdbcType=INTEGER}
+    where route_id = #{routeId,jdbcType=INTEGER}
+  </update>
+
+  <select id="countByCondition" parameterType="string" resultType="long">
+    select count(*)
+    from t_travel_route
+    <where>
+      <if test = "key != null and key != ''">
+        (route_name like concat('%',#{key},'%')
+        or route_desc like concat('%',#{key},'%')
+         or duration like concat('%',#{key},'%'))
+      </if>
+    </where>
+  </select>
+
+  <select id="selectByPage" resultMap="BaseResultMap" parameterType="map">
+    select <include refid="Base_Column_List"/>
+    from t_travel_route
+    <where>
+      <if test = "key != null and key != ''">
+        (route_name like concat('%',#{key},'%')
+        or route_desc like concat('%',#{key},'%')
+        or duration like concat('%',#{key},'%'))
+      </if>
+    </where>
+    limit #{offset},#{pageSize}
+  </select>
+
+
+  <!-- 1. 商家分页查询自己的路线 -->
+  <select id="selectMerchantRoutePage" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/>
+        FROM t_travel_route
+    <where>
+      <!-- 强制过滤：仅查询当前商家的路线（sellerId = 商家merchant_id） -->
+      AND seller_id = #{sellerId}
+      <!-- 关键词模糊搜索：匹配路线名、出发地、目的地 -->
+      <if test="key != null and key != ''">
+        AND (
+        route_name LIKE CONCAT('%', #{key}, '%')
+        OR start_place LIKE CONCAT('%', #{key}, '%')
+        OR end_place LIKE CONCAT('%', #{key}, '%')
+        )
+      </if>
+    </where>
+    <!-- 分页逻辑 + 按创建时间倒序（最新路线在前） -->
+    ORDER BY create_time DESC
+    LIMIT #{offset}, #{pageSize}
+  </select>
+
+  <!-- 2. 商家查询自己路线的总条数 -->
+  <select id="selectMerchantRouteTotal" resultType="java.lang.Long">
+    SELECT COUNT(*) FROM t_travel_route
+    <where>
+      AND seller_id = #{sellerId}
+      <if test="key != null and key != ''">
+        AND (
+        route_name LIKE CONCAT('%', #{key}, '%')
+        OR start_place LIKE CONCAT('%', #{key}, '%')
+        OR end_place LIKE CONCAT('%', #{key}, '%')
+        )
+      </if>
+    </where>
+  </select>
+</mapper>

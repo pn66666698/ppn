@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.TMessageMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.TMessage">
+    <id column="message_id" jdbcType="BIGINT" property="messageId" />
+    <result column="sender_user_id" jdbcType="INTEGER" property="senderUserId" />
+    <result column="receiver_user_id" jdbcType="INTEGER" property="receiverUserId" />
+    <result column="message_content" jdbcType="VARCHAR" property="messageContent" />
+    <result column="message_type" jdbcType="OTHER" property="messageType" />
+    <result column="message_status" jdbcType="OTHER" property="messageStatus" />
+    <result column="send_time" jdbcType="TIMESTAMP" property="sendTime" />
+    <result column="read_time" jdbcType="TIMESTAMP" property="readTime" />
+    <result column="is_recalled" jdbcType="BOOLEAN" property="isRecalled" />
+    <result column="file_url" jdbcType="VARCHAR" property="fileUrl" />
+    <result column="file_name" jdbcType="VARCHAR" property="fileName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    message_id, sender_user_id, receiver_user_id, message_content, message_type, message_status, 
+    send_time, read_time, is_recalled, file_url, file_name
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_message
+    where message_id = #{messageId,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from t_message
+    where message_id = #{messageId,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="message_id" keyProperty="messageId" parameterType="com.ppn.bishe.entity.TMessage" useGeneratedKeys="true">
+    insert into t_message (sender_user_id, receiver_user_id, message_content, 
+      message_type, message_status, send_time, 
+      read_time, is_recalled, file_url, 
+      file_name)
+    values (#{senderUserId,jdbcType=INTEGER}, #{receiverUserId,jdbcType=INTEGER}, #{messageContent,jdbcType=VARCHAR}, 
+      #{messageType,jdbcType=OTHER}, #{messageStatus,jdbcType=OTHER}, #{sendTime,jdbcType=TIMESTAMP}, 
+      #{readTime,jdbcType=TIMESTAMP}, #{isRecalled,jdbcType=BOOLEAN}, #{fileUrl,jdbcType=VARCHAR}, 
+      #{fileName,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="message_id" keyProperty="messageId" parameterType="com.ppn.bishe.entity.TMessage" useGeneratedKeys="true">
+    insert into t_message
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="senderUserId != null">
+        sender_user_id,
+      </if>
+      <if test="receiverUserId != null">
+        receiver_user_id,
+      </if>
+      <if test="messageContent != null">
+        message_content,
+      </if>
+      <if test="messageType != null">
+        message_type,
+      </if>
+      <if test="messageStatus != null">
+        message_status,
+      </if>
+      <if test="sendTime != null">
+        send_time,
+      </if>
+      <if test="readTime != null">
+        read_time,
+      </if>
+      <if test="isRecalled != null">
+        is_recalled,
+      </if>
+      <if test="fileUrl != null">
+        file_url,
+      </if>
+      <if test="fileName != null">
+        file_name,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="senderUserId != null">
+        #{senderUserId,jdbcType=INTEGER},
+      </if>
+      <if test="receiverUserId != null">
+        #{receiverUserId,jdbcType=INTEGER},
+      </if>
+      <if test="messageContent != null">
+        #{messageContent,jdbcType=VARCHAR},
+      </if>
+      <if test="messageType != null">
+        #{messageType,jdbcType=OTHER},
+      </if>
+      <if test="messageStatus != null">
+        #{messageStatus,jdbcType=OTHER},
+      </if>
+      <if test="sendTime != null">
+        #{sendTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="readTime != null">
+        #{readTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isRecalled != null">
+        #{isRecalled,jdbcType=BOOLEAN},
+      </if>
+      <if test="fileUrl != null">
+        #{fileUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="fileName != null">
+        #{fileName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.TMessage">
+    update t_message
+    <set>
+      <if test="senderUserId != null">
+        sender_user_id = #{senderUserId,jdbcType=INTEGER},
+      </if>
+      <if test="receiverUserId != null">
+        receiver_user_id = #{receiverUserId,jdbcType=INTEGER},
+      </if>
+      <if test="messageContent != null">
+        message_content = #{messageContent,jdbcType=VARCHAR},
+      </if>
+      <if test="messageType != null">
+        message_type = #{messageType,jdbcType=OTHER},
+      </if>
+      <if test="messageStatus != null">
+        message_status = #{messageStatus,jdbcType=OTHER},
+      </if>
+      <if test="sendTime != null">
+        send_time = #{sendTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="readTime != null">
+        read_time = #{readTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isRecalled != null">
+        is_recalled = #{isRecalled,jdbcType=BOOLEAN},
+      </if>
+      <if test="fileUrl != null">
+        file_url = #{fileUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="fileName != null">
+        file_name = #{fileName,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where message_id = #{messageId,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.TMessage">
+    update t_message
+    set sender_user_id = #{senderUserId,jdbcType=INTEGER},
+      receiver_user_id = #{receiverUserId,jdbcType=INTEGER},
+      message_content = #{messageContent,jdbcType=VARCHAR},
+      message_type = #{messageType,jdbcType=OTHER},
+      message_status = #{messageStatus,jdbcType=OTHER},
+      send_time = #{sendTime,jdbcType=TIMESTAMP},
+      read_time = #{readTime,jdbcType=TIMESTAMP},
+      is_recalled = #{isRecalled,jdbcType=BOOLEAN},
+      file_url = #{fileUrl,jdbcType=VARCHAR},
+      file_name = #{fileName,jdbcType=VARCHAR}
+    where message_id = #{messageId,jdbcType=BIGINT}
+  </update>
+
+  <select id="getAllHistory" parameterType="integer" resultType="com.ppn.bishe.dto.AdminChatDTO">
+    SELECT
+      u.user_id AS userId,
+      u.username AS username,
+      u.avatar AS avatar,
+      -- 获取与该用户的最后一条消息内容
+      (SELECT m.message_content
+       FROM t_message m
+       WHERE (m.sender_user_id = u.user_id AND m.receiver_user_id = #{userId})  -- 用户发给管理员
+          OR (m.sender_user_id = 0 AND m.receiver_user_id = u.user_id)  -- 管理员发给用户
+       ORDER BY m.send_time DESC
+       LIMIT 1) AS LatestMessage,
+      -- 统计该用户发送的未读消息数量（管理员未读）
+      (SELECT COUNT(*)
+       FROM t_message m
+       WHERE m.sender_user_id = u.user_id
+         AND m.receiver_user_id = #{userId}
+         AND m.message_status = 'unread') AS unreadCount,
+      -- 获取最后一条消息的时间
+      (SELECT m.send_time
+       FROM t_message m
+       WHERE (m.sender_user_id = u.user_id AND m.receiver_user_id =#{userId})
+          OR (m.sender_user_id = 0 AND m.receiver_user_id = u.user_id)
+       ORDER BY m.send_time DESC
+       LIMIT 1) AS lastMessageTime
+    FROM t_user u
+-- 只查询与管理员有过对话的用户
+    WHERE EXISTS (
+      SELECT 1
+      FROM t_message m
+      WHERE (m.sender_user_id = u.user_id AND m.receiver_user_id = #{userId})
+         OR (m.sender_user_id = 0 AND m.receiver_user_id = u.user_id)
+    )
+    ORDER BY lastMessageTime DESC;  -- 按最后一条消息时间倒序（最新对话在前）
+  </select>
+
+  <!-- 批量更新未读消息为已读 -->
+  <update id="updateStatus">
+    UPDATE t_message
+    SET message_status = 'read',
+    read_time = NOW()  -- 阅读时间设为当前时间
+    WHERE message_id IN
+    <foreach collection="messageIds" item="id" open="(" separator="," close=")">
+      #{id}
+    </foreach>
+    AND receiver_user_id = #{adminId}  -- 确保只更新接收者为当前管理员的消息
+    AND message_status = 'unread'  -- 只更新未读状态的消息
+  </update>
+</mapper>

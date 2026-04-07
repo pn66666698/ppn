@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.TravelMerchantOrderMapper">
+
+<select id="countByCondition" parameterType="map" resultType="long">
+    select count(*)
+    from t_travel_order o
+             left join t_travel_route r
+                       on o.route_id = r.route_id
+             left join t_hotel_merchant m
+                       on m.merchant_id = r.seller_id
+    <where>
+      m.merchant_id = #{userId}
+    <if test="key != null">
+        and (o.order_no like concat('%',#{key},'%')
+        or (o.order_status like concat('%',#{key},'%')
+        or r.route_name like concat('%',#{key},'%')
+        or r.route_desc like concat('%',#{key},'%'))
+        )
+    </if>
+    </where>
+</select>
+    <select id="queryByPage" parameterType="map" resultType="com.ppn.bishe.entity.TTravelOrder">
+        select o.*
+        from t_travel_order o
+        left join t_travel_route r
+        on o.route_id = r.route_id
+        left join t_hotel_merchant m
+        on m.merchant_id = r.seller_id
+        <where>
+            m.merchant_id = #{userId}
+            <if test="key != null">
+                and (o.order_no like concat('%',#{key},'%')
+                or (o.order_status like concat('%',#{key},'%')
+                or r.route_name like concat('%',#{key},'%')
+                or r.route_desc like concat('%',#{key},'%'))
+                )
+            </if>
+        </where>
+        order by o.update_time desc
+        limit #{offset},#{pageSize}
+    </select>
+
+
+
+    <select id="selectOrderDetailById" parameterType="map" resultType="com.ppn.bishe.dto.AdminTravelOrderDetailDTO">
+        SELECT
+            o.*,
+            r.route_name,
+            r.route_desc,
+            r.duration,
+            r.cover_img,
+            r.detail_img,
+            r.start_place,
+            r.end_place,
+            r.departure_time,
+            u.username,
+            u.phone as user_phone,
+            u.nickname,
+            u.avatar,
+            m.merchant_name,
+            m.contact_person as merchant_contact_person,
+            m.contact_phone as merchant_contact_phone
+        FROM t_travel_order o
+                 INNER JOIN t_travel_route r ON o.route_id = r.route_id
+                 INNER JOIN t_user u ON o.user_id = u.user_id
+                 INNER JOIN t_hotel_merchant m ON r.seller_id = m.merchant_id
+        WHERE o.order_id = #{orderId}
+          AND m.user_id = #{userId}
+    </select>
+
+</mapper>

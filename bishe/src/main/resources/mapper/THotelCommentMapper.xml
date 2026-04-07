@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.THotelCommentMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.THotelComment">
+    <id column="comment_id" jdbcType="INTEGER" property="commentId" />
+    <result column="hotel_order_id" jdbcType="INTEGER" property="hotelOrderId" />
+    <result column="user_id" jdbcType="INTEGER" property="userId" />
+    <result column="content" jdbcType="VARCHAR" property="content" />
+    <result column="score" jdbcType="TINYINT" property="score" />
+    <result column="img_urls" jdbcType="VARCHAR" property="imgUrls" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+  </resultMap>
+
+  <!-- DTO结果集映射（包含用户信息） -->
+  <resultMap id="CommentDTOMap" type="com.ppn.bishe.dto.HotelCommentDTO">
+    <id column="comment_id" property="commentId"/>
+    <result column="hotel_order_id" property="hotelOrderId"/>
+    <result column="user_id" property="userId"/>
+    <result column="nickname" property="userNickname"/> <!-- 来自t_user表 -->
+    <result column="avatar" property="userAvatar"/>     <!-- 来自t_user表 -->
+    <result column="score" property="score"/>
+    <result column="content" property="content"/>
+    <result column="img_urls" property="imgUrls"/>
+    <result column="create_time" property="createTime"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    comment_id, hotel_order_id, user_id, content, score, img_urls, create_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_hotel_comment
+    where comment_id = #{commentId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from t_hotel_comment
+    where comment_id = #{commentId,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="comment_id" keyProperty="commentId" parameterType="com.ppn.bishe.entity.THotelComment" useGeneratedKeys="true">
+    insert into t_hotel_comment (hotel_order_id, user_id, content, 
+      score, img_urls, create_time
+      )
+    values (#{hotelOrderId,jdbcType=INTEGER}, #{userId,jdbcType=INTEGER}, #{content,jdbcType=VARCHAR}, 
+      #{score,jdbcType=TINYINT}, #{imgUrls,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="comment_id" keyProperty="commentId" parameterType="com.ppn.bishe.entity.THotelComment" useGeneratedKeys="true">
+    insert into t_hotel_comment
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="hotelOrderId != null">
+        hotel_order_id,
+      </if>
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="content != null">
+        content,
+      </if>
+      <if test="score != null">
+        score,
+      </if>
+      <if test="imgUrls != null">
+        img_urls,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="hotelOrderId != null">
+        #{hotelOrderId,jdbcType=INTEGER},
+      </if>
+      <if test="userId != null">
+        #{userId,jdbcType=INTEGER},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="score != null">
+        #{score,jdbcType=TINYINT},
+      </if>
+      <if test="imgUrls != null">
+        #{imgUrls,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.THotelComment">
+    update t_hotel_comment
+    <set>
+      <if test="hotelOrderId != null">
+        hotel_order_id = #{hotelOrderId,jdbcType=INTEGER},
+      </if>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=INTEGER},
+      </if>
+      <if test="content != null">
+        content = #{content,jdbcType=VARCHAR},
+      </if>
+      <if test="score != null">
+        score = #{score,jdbcType=TINYINT},
+      </if>
+      <if test="imgUrls != null">
+        img_urls = #{imgUrls,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where comment_id = #{commentId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.THotelComment">
+    update t_hotel_comment
+    set hotel_order_id = #{hotelOrderId,jdbcType=INTEGER},
+      user_id = #{userId,jdbcType=INTEGER},
+      content = #{content,jdbcType=VARCHAR},
+      score = #{score,jdbcType=TINYINT},
+      img_urls = #{imgUrls,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP}
+    where comment_id = #{commentId,jdbcType=INTEGER}
+  </update>
+
+
+  <!-- 统计酒店点评总条数（修复XML特殊字符） -->
+  <select id="countByHotel" resultType="java.lang.Long">
+    SELECT COUNT(*)
+    FROM t_hotel_comment c
+    LEFT JOIN t_hotel_order o ON c.hotel_order_id = o.order_id
+    WHERE o.hotel_id = #{hotelId}
+    <!-- 使用 &lt;= 替代 <= 避免XML解析错误 -->
+    <if test="score != null and score >= 1 and score &lt;= 5">
+      AND c.score = #{score}
+    </if>
+  </select>
+
+  <!-- 分页查询酒店点评（修复XML特殊字符） -->
+  <select id="selectByHotelPage" resultMap="CommentDTOMap">
+    SELECT
+    c.comment_id,
+    c.hotel_order_id,
+    c.user_id,
+    u.nickname,       -- 关联用户表获取昵称
+    u.avatar,         -- 关联用户表获取头像
+    c.score,
+    c.content,
+    c.img_urls,
+    c.create_time
+    FROM t_hotel_comment c
+    LEFT JOIN t_user u ON c.user_id = u.user_id
+    LEFT JOIN t_hotel_order o ON c.hotel_order_id = o.order_id
+    WHERE o.hotel_id = #{hotelId}
+    <!-- 使用 &lt;= 替代 <= 避免XML解析错误 -->
+    <if test="score != null and score >= 1 and score &lt;= 5">
+      AND c.score = #{score}
+    </if>
+    <!-- 按时间倒序，最新评价在前 -->
+    ORDER BY c.create_time DESC
+    <!-- 分页逻辑 -->
+    LIMIT #{offset}, #{pageSize}
+  </select>
+
+  <select id="calculateHotelAvgScore" parameterType="java.lang.Integer" resultType="java.lang.Double">
+    SELECT
+    CASE
+    WHEN COUNT(c.score) = 0 THEN 0.0
+    ELSE ROUND(AVG(c.score), 1)
+    END AS avg_score
+    FROM
+    t_hotel_comment c
+    INNER JOIN
+    t_hotel_order o ON c.hotel_order_id = o.order_id
+    WHERE
+    o.hotel_id = #{hotelId}
+    AND o.order_status = 'completed'  <!-- 只统计已完成订单的评论 -->
+    AND c.content IS NOT NULL        <!-- 排除空评论 -->
+    AND c.score BETWEEN 1 AND 5      <!-- 确保评分有效 -->
+  </select>
+</mapper>

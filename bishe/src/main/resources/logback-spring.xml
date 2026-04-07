@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="60 seconds">
+    <!-- 1. 定义控制台日志输出格式（包含时间、线程、级别、类名、消息） -->
+    <property name="CONSOLE_LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"/>
+
+    <!-- 2. 控制台输出器 -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${CONSOLE_LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset> <!-- 避免中文乱码 -->
+        </encoder>
+    </appender>
+
+    <!-- 3. 全局日志级别（默认INFO，只输出INFO及以上级别） -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" /> <!-- 全局日志输出到控制台 -->
+    </root>
+
+    <!-- 4. 数据库操作日志：重点配置 -->
+    <!-- MyBatis Mapper接口日志（打印SQL、参数、结果，必须设为DEBUG） -->
+    <logger name="com.ppn.bishe.mapper" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE" />
+    </logger>
+
+    <!-- 可选：Spring JDBC相关日志（如数据源连接信息，按需开启） -->
+    <logger name="org.springframework.jdbc.core" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE" />
+    </logger>
+
+    <!-- 可选：p6spy日志（如果你用p6spy监控SQL，开启此配置） -->
+    <logger name="com.p6spy" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE" />
+    </logger>
+</configuration>

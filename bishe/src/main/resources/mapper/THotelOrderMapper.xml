@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.THotelOrderMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.THotelOrder">
+    <id column="order_id" jdbcType="INTEGER" property="orderId" />
+    <result column="user_id" jdbcType="INTEGER" property="userId" />
+    <result column="hotel_id" jdbcType="INTEGER" property="hotelId" />
+    <result column="order_no" jdbcType="VARCHAR" property="orderNo" />
+    <result column="check_in_time" jdbcType="TIMESTAMP" property="checkInTime" />
+    <result column="check_out_time" jdbcType="TIMESTAMP" property="checkOutTime" />
+    <result column="room_type" jdbcType="VARCHAR" property="roomType" />
+    <result column="room_num" jdbcType="INTEGER" property="roomNum" />
+    <result column="total_price" jdbcType="DECIMAL" property="totalPrice" />
+    <result column="order_status" jdbcType="OTHER" property="orderStatus" />
+    <result column="contact_name" jdbcType="VARCHAR" property="contactName" />
+    <result column="contact_phone" jdbcType="VARCHAR" property="contactPhone" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="pay_time" jdbcType="TIMESTAMP" property="payTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    order_id, user_id, hotel_id, order_no, check_in_time, check_out_time, room_type, room_id,
+    room_num, total_price, order_status, contact_name, contact_phone, create_time, update_time, 
+    pay_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_hotel_order
+    where order_id = #{orderId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from t_hotel_order
+    where order_id = #{orderId,jdbcType=INTEGER}
+  </delete>
+
+  <insert id="insertSelective" keyColumn="order_id" keyProperty="orderId" parameterType="com.ppn.bishe.entity.THotelOrder" useGeneratedKeys="true">
+    insert into t_hotel_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="hotelId != null">
+        hotel_id,
+      </if>
+      <if test="orderNo != null">
+        order_no,
+      </if>
+      <if test="checkInTime != null">
+        check_in_time,
+      </if>
+      <if test="checkOutTime != null">
+        check_out_time,
+      </if>
+      <if test="roomType != null">
+        room_type,
+      </if>
+      <if test="roomNum != null">
+        room_num,
+      </if>
+      <if test="totalPrice != null">
+        total_price,
+      </if>
+      <if test="orderStatus != null">
+        order_status,
+      </if>
+      <if test="contactName != null">
+        contact_name,
+      </if>
+      <if test="contactPhone != null">
+        contact_phone,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="payTime != null">
+        pay_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        #{userId,jdbcType=INTEGER},
+      </if>
+      <if test="hotelId != null">
+        #{hotelId,jdbcType=INTEGER},
+      </if>
+      <if test="orderNo != null">
+        #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="checkInTime != null">
+        #{checkInTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="checkOutTime != null">
+        #{checkOutTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="roomType != null">
+        #{roomType,jdbcType=VARCHAR},
+      </if>
+      <if test="roomNum != null">
+        #{roomNum,jdbcType=INTEGER},
+      </if>
+      <if test="totalPrice != null">
+        #{totalPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="orderStatus != null">
+        #{orderStatus,jdbcType=OTHER},
+      </if>
+      <if test="contactName != null">
+        #{contactName,jdbcType=VARCHAR},
+      </if>
+      <if test="contactPhone != null">
+        #{contactPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="payTime != null">
+        #{payTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.THotelOrder">
+    update t_hotel_order
+    <set>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=INTEGER},
+      </if>
+      <if test="hotelId != null">
+        hotel_id = #{hotelId,jdbcType=INTEGER},
+      </if>
+      <if test="orderNo != null">
+        order_no = #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="checkInTime != null">
+        check_in_time = #{checkInTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="checkOutTime != null">
+        check_out_time = #{checkOutTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="roomType != null">
+        room_type = #{roomType,jdbcType=VARCHAR},
+      </if>
+      <if test="roomNum != null">
+        room_num = #{roomNum,jdbcType=INTEGER},
+      </if>
+      <if test="totalPrice != null">
+        total_price = #{totalPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="orderStatus != null">
+        order_status = #{orderStatus,jdbcType=OTHER},
+      </if>
+      <if test="contactName != null">
+        contact_name = #{contactName,jdbcType=VARCHAR},
+      </if>
+      <if test="contactPhone != null">
+        contact_phone = #{contactPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="payTime != null">
+        pay_time = #{payTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where order_id = #{orderId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.THotelOrder">
+    update t_hotel_order
+    set user_id = #{userId,jdbcType=INTEGER},
+      hotel_id = #{hotelId,jdbcType=INTEGER},
+      order_no = #{orderNo,jdbcType=VARCHAR},
+      check_in_time = #{checkInTime,jdbcType=TIMESTAMP},
+      check_out_time = #{checkOutTime,jdbcType=TIMESTAMP},
+      room_type = #{roomType,jdbcType=VARCHAR},
+      room_num = #{roomNum,jdbcType=INTEGER},
+      total_price = #{totalPrice,jdbcType=DECIMAL},
+      order_status = #{orderStatus,jdbcType=OTHER},
+      contact_name = #{contactName,jdbcType=VARCHAR},
+      contact_phone = #{contactPhone,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      pay_time = #{payTime,jdbcType=TIMESTAMP}
+    where order_id = #{orderId,jdbcType=INTEGER}
+  </update>
+
+  <!-- 统计符合条件的订单总数 -->
+  <select id="countToPayCondition" resultType="java.lang.Long">
+    SELECT COUNT(1)
+    FROM t_hotel_order o
+    LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+    WHERE o.user_id = #{userId}
+      AND o.order_status = 'to_pay'
+    <if test="key != null and key != ''">
+      AND (
+      o.order_no LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_name LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_phone LIKE CONCAT('%', #{key}, '%') OR
+      h.hotel_name LIKE CONCAT('%', #{key}, '%')
+      )
+    </if>
+  </select>
+
+  <!-- 分页查询订单列表 -->
+  <select id="selectToPayByPage" resultType="com.ppn.bishe.dto.HotelOrderDTO">
+    SELECT
+    o.order_id AS orderId,
+    o.order_no AS orderNo,
+    o.order_status AS orderStatus,
+    -- 状态中文描述（前端直接使用）
+    CASE o.order_status
+    WHEN 'to_pay' THEN '待支付'
+    WHEN 'paid' THEN '已支付'
+    WHEN 'completed' THEN '已完成'
+    WHEN 'cancelled' THEN '已取消'
+    ELSE ''
+    END AS orderStatusText,
+    -- 时间格式化（避免前端处理）
+    DATE_FORMAT(o.check_in_time, '%Y-%m-%d %H:%i') AS checkInTime,
+    DATE_FORMAT(o.check_out_time, '%Y-%m-%d %H:%i') AS checkOutTime,
+    DATE_FORMAT(o.create_time, '%Y-%m-%d %H:%i') AS createTime,
+    -- 酒店信息
+    h.hotel_name AS hotelName,
+    h.address AS hotelAddress,
+    h.cover_img AS coverImg,
+    h.phone AS hotelPhone,
+    -- 房间信息
+    o.room_type AS roomType,
+    o.room_num AS roomNum,
+    -- 价格信息
+    o.total_price AS totalPrice,
+    -- 联系人信息
+    o.contact_name AS contactName,
+    o.contact_phone AS contactPhone
+    FROM t_hotel_order o
+    LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+    WHERE o.user_id = #{userId}
+      and o.order_status = 'to_pay'
+    <if test="key != null and key != ''">
+      AND (
+      o.order_no LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_name LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_phone LIKE CONCAT('%', #{key}, '%') OR
+      h.hotel_name LIKE CONCAT('%', #{key}, '%')
+      )
+    </if>
+    -- 按创建时间倒序，最新订单在前
+    ORDER BY o.create_time DESC
+    LIMIT #{offset}, #{pageSize}
+  </select>
+
+  <select id="countToGoCondition" resultType="java.lang.Long">
+    SELECT COUNT(1)
+    FROM t_hotel_order o
+    LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+    WHERE o.user_id = #{userId}
+    AND o.order_status = 'paid'
+    <if test="key != null and key != ''">
+      AND (
+      o.order_no LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_name LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_phone LIKE CONCAT('%', #{key}, '%') OR
+      h.hotel_name LIKE CONCAT('%', #{key}, '%')
+      )
+    </if>
+  </select>
+
+  <select id="selectToGoByPage"  resultType="com.ppn.bishe.dto.HotelOrderDTO">
+    SELECT
+    o.order_id AS orderId,
+    o.order_no AS orderNo,
+    o.order_status AS orderStatus,
+    -- 状态中文描述（前端直接使用）
+    CASE o.order_status
+    WHEN 'to_pay' THEN '待支付'
+    WHEN 'paid' THEN '已支付'
+    WHEN 'completed' THEN '已完成'
+    WHEN 'cancelled' THEN '已取消'
+    ELSE ''
+    END AS orderStatusText,
+    -- 时间格式化（避免前端处理）
+    DATE_FORMAT(o.check_in_time, '%Y-%m-%d %H:%i') AS checkInTime,
+    DATE_FORMAT(o.check_out_time, '%Y-%m-%d %H:%i') AS checkOutTime,
+    DATE_FORMAT(o.create_time, '%Y-%m-%d %H:%i') AS createTime,
+    -- 酒店信息
+    h.hotel_name AS hotelName,
+    h.address AS hotelAddress,
+    h.cover_img AS coverImg,
+    h.phone AS hotelPhone,
+    -- 房间信息
+    o.room_type AS roomType,
+    o.room_num AS roomNum,
+    -- 价格信息
+    o.total_price AS totalPrice,
+    -- 联系人信息
+    o.contact_name AS contactName,
+    o.contact_phone AS contactPhone
+    FROM t_hotel_order o
+    LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+    WHERE o.user_id = #{userId}
+    and o.order_status = 'paid'
+    <if test="key != null and key != ''">
+      AND (
+      o.order_no LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_name LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_phone LIKE CONCAT('%', #{key}, '%') OR
+      h.hotel_name LIKE CONCAT('%', #{key}, '%')
+      )
+    </if>
+    -- 按创建时间倒序，最新订单在前
+    ORDER BY o.create_time DESC
+    LIMIT #{offset}, #{pageSize}
+  </select>
+
+  <select id="countAllCondition" resultType="java.lang.Long">
+    SELECT COUNT(1)
+    FROM t_hotel_order o
+    LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+    WHERE o.user_id = #{userId}
+    <if test="key != null and key != ''">
+      AND (
+      o.order_no LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_name LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_phone LIKE CONCAT('%', #{key}, '%') OR
+      h.hotel_name LIKE CONCAT('%', #{key}, '%')
+      )
+    </if>
+  </select>
+
+  <select id="selectAllPage"  resultType="com.ppn.bishe.dto.HotelOrderDTO">
+    SELECT
+    o.order_id AS orderId,
+    o.order_no AS orderNo,
+    o.order_status AS orderStatus,
+    -- 状态中文描述（前端直接使用）
+    CASE o.order_status
+    WHEN 'to_pay' THEN '待支付'
+    WHEN 'paid' THEN '已支付'
+    WHEN 'completed' THEN '已完成'
+    WHEN 'cancelled' THEN '已取消'
+    ELSE ''
+    END AS orderStatusText,
+    -- 时间格式化（避免前端处理）
+    DATE_FORMAT(o.check_in_time, '%Y-%m-%d %H:%i') AS checkInTime,
+    DATE_FORMAT(o.check_out_time, '%Y-%m-%d %H:%i') AS checkOutTime,
+    DATE_FORMAT(o.create_time, '%Y-%m-%d %H:%i') AS createTime,
+    -- 酒店信息
+    h.hotel_name AS hotelName,
+    h.address AS hotelAddress,
+    h.cover_img AS coverImg,
+    h.phone AS hotelPhone,
+    -- 房间信息
+    o.room_type AS roomType,
+    o.room_num AS roomNum,
+    -- 价格信息
+    o.total_price AS totalPrice,
+    -- 联系人信息
+    o.contact_name AS contactName,
+    o.contact_phone AS contactPhone
+    FROM t_hotel_order o
+    LEFT JOIN t_hotel h ON o.hotel_id = h.hotel_id
+    WHERE o.user_id = #{userId}
+    <if test="key != null and key != ''">
+      AND (
+      o.order_no LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_name LIKE CONCAT('%', #{key}, '%') OR
+      o.contact_phone LIKE CONCAT('%', #{key}, '%') OR
+      h.hotel_name LIKE CONCAT('%', #{key}, '%')
+      )
+    </if>
+    -- 按创建时间倒序，最新订单在前
+    ORDER BY o.create_time DESC
+    LIMIT #{offset}, #{pageSize}
+  </select>
+</mapper>

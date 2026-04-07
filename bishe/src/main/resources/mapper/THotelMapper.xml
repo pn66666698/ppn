@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ppn.bishe.mapper.THotelMapper">
+  <resultMap id="BaseResultMap" type="com.ppn.bishe.entity.THotel">
+    <id column="hotel_id" jdbcType="INTEGER" property="hotelId" />
+    <result column="hotel_name" jdbcType="VARCHAR" property="hotelName" />
+    <result column="merchant_id" jdbcType="INTEGER" property="merchantId" />
+    <result column="address" jdbcType="VARCHAR" property="address" />
+    <result column="latitude" jdbcType="DECIMAL" property="latitude" />
+    <result column="longitude" jdbcType="DECIMAL" property="longitude" />
+    <result column="phone" jdbcType="VARCHAR" property="phone" />
+    <result column="cover_img" jdbcType="VARCHAR" property="coverImg" />
+    <result column="detail_desc" jdbcType="VARCHAR" property="detailDesc" />
+    <result column="price" jdbcType="DECIMAL" property="price" />
+    <result column="star_level" jdbcType="TINYINT" property="starLevel" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    hotel_id, hotel_name, merchant_id, address, latitude, longitude, phone, cover_img, 
+    detail_desc, price, star_level, create_time, update_time, `status`
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_hotel
+    where hotel_id = #{hotelId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from t_hotel
+    where hotel_id = #{hotelId,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="hotel_id" keyProperty="hotelId" parameterType="com.ppn.bishe.entity.THotel" useGeneratedKeys="true">
+    insert into t_hotel (hotel_name, merchant_id, address, 
+      latitude, longitude, phone, 
+      cover_img, detail_desc, price, 
+      star_level, create_time, update_time, 
+      `status`)
+    values (#{hotelName,jdbcType=VARCHAR}, #{merchantId,jdbcType=INTEGER}, #{address,jdbcType=VARCHAR}, 
+      #{latitude,jdbcType=DECIMAL}, #{longitude,jdbcType=DECIMAL}, #{phone,jdbcType=VARCHAR}, 
+      #{coverImg,jdbcType=VARCHAR}, #{detailDesc,jdbcType=VARCHAR}, #{price,jdbcType=DECIMAL}, 
+      #{starLevel,jdbcType=TINYINT}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, 
+      #{status,jdbcType=TINYINT})
+  </insert>
+  <insert id="insertSelective" keyColumn="hotel_id" keyProperty="hotelId" parameterType="com.ppn.bishe.entity.THotel" useGeneratedKeys="true">
+    insert into t_hotel
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="hotelName != null">
+        hotel_name,
+      </if>
+      <if test="merchantId != null">
+        merchant_id,
+      </if>
+      <if test="address != null">
+        address,
+      </if>
+      <if test="latitude != null">
+        latitude,
+      </if>
+      <if test="longitude != null">
+        longitude,
+      </if>
+      <if test="phone != null">
+        phone,
+      </if>
+      <if test="coverImg != null">
+        cover_img,
+      </if>
+      <if test="detailDesc != null">
+        detail_desc,
+      </if>
+      <if test="price != null">
+        price,
+      </if>
+      <if test="starLevel != null">
+        star_level,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="hotelName != null">
+        #{hotelName,jdbcType=VARCHAR},
+      </if>
+      <if test="merchantId != null">
+        #{merchantId,jdbcType=INTEGER},
+      </if>
+      <if test="address != null">
+        #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="latitude != null">
+        #{latitude,jdbcType=DECIMAL},
+      </if>
+      <if test="longitude != null">
+        #{longitude,jdbcType=DECIMAL},
+      </if>
+      <if test="phone != null">
+        #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="coverImg != null">
+        #{coverImg,jdbcType=VARCHAR},
+      </if>
+      <if test="detailDesc != null">
+        #{detailDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="starLevel != null">
+        #{starLevel,jdbcType=TINYINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.ppn.bishe.entity.THotel">
+    update t_hotel
+    <set>
+      <if test="hotelName != null">
+        hotel_name = #{hotelName,jdbcType=VARCHAR},
+      </if>
+      <if test="merchantId != null">
+        merchant_id = #{merchantId,jdbcType=INTEGER},
+      </if>
+      <if test="address != null">
+        address = #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="latitude != null">
+        latitude = #{latitude,jdbcType=DECIMAL},
+      </if>
+      <if test="longitude != null">
+        longitude = #{longitude,jdbcType=DECIMAL},
+      </if>
+      <if test="phone != null">
+        phone = #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="coverImg != null">
+        cover_img = #{coverImg,jdbcType=VARCHAR},
+      </if>
+      <if test="detailDesc != null">
+        detail_desc = #{detailDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="price != null">
+        price = #{price,jdbcType=DECIMAL},
+      </if>
+      <if test="starLevel != null">
+        star_level = #{starLevel,jdbcType=TINYINT},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=TINYINT},
+      </if>
+    </set>
+    where hotel_id = #{hotelId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.ppn.bishe.entity.THotel">
+    update t_hotel
+    set hotel_name = #{hotelName,jdbcType=VARCHAR},
+      merchant_id = #{merchantId,jdbcType=INTEGER},
+      address = #{address,jdbcType=VARCHAR},
+      latitude = #{latitude,jdbcType=DECIMAL},
+      longitude = #{longitude,jdbcType=DECIMAL},
+      phone = #{phone,jdbcType=VARCHAR},
+      cover_img = #{coverImg,jdbcType=VARCHAR},
+      detail_desc = #{detailDesc,jdbcType=VARCHAR},
+      price = #{price,jdbcType=DECIMAL},
+      star_level = #{starLevel,jdbcType=TINYINT},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      `status` = #{status,jdbcType=TINYINT}
+    where hotel_id = #{hotelId,jdbcType=INTEGER}
+  </update>
+
+  <!-- 统计符合条件的酒店总数 -->
+  <select id="countByCondition" parameterType="java.lang.String" resultType="java.lang.Long">
+    SELECT COUNT(*) FROM t_hotel
+    <where>
+      <!-- 关键词模糊匹配酒店名称或地址 -->
+      <if test="key != null and key != ''">
+        AND (hotel_name LIKE CONCAT('%', #{key}, '%')
+        OR address LIKE CONCAT('%', #{key}, '%'))
+      </if>
+    </where>
+  </select>
+
+  <!-- 分页查询酒店列表 -->
+  <select id="selectByPage" resultType="com.ppn.bishe.entity.THotel">
+    SELECT
+    hotel_id, hotel_name, merchant_id, address,
+    latitude, longitude, phone, cover_img,
+    price, star_level, status, create_time, update_time
+    FROM t_hotel
+    <where>
+      <!-- 关键词模糊匹配酒店名称或地址 -->
+      <if test="key != null and key != ''">
+        AND (hotel_name LIKE CONCAT('%', #{key}, '%')
+        OR address LIKE CONCAT('%', #{key}, '%'))
+      </if>
+    </where>
+    <!-- 按创建时间倒序，最新的酒店在前 -->
+    ORDER BY create_time asc
+    <!-- 分页限制 -->
+    LIMIT #{offset}, #{pageSize}
+  </select>
+
+  <!-- 校验酒店关联的未完成订单数量 -->
+  <select id="countUnfinishedOrdersByHotelId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+    SELECT COUNT(*)
+    FROM t_hotel_order
+    WHERE hotel_id = #{hotelId}
+      AND order_status IN ('to_pay', 'paid') -- 未完成状态：待支付、已支付（未离店）
+  </select>
+
+  <!-- 按地域+预算查酒店：营业状态、地址含地域、价格≤预算 -->
+  <select id="selectByRegionAndBudget" resultType="com.ppn.bishe.entity.THotel">
+    SELECT * FROM t_hotel
+    WHERE status = 1
+    AND address LIKE CONCAT('%', #{region}, '%')
+    AND price &lt;= #{maxPrice}
+    ORDER BY star_level DESC, price DESC  <!-- 优先高星级、接近预算的 -->
+    LIMIT 1  <!-- 只取最优匹配 -->
+  </select>
+
+  <select id="selectByMerchantId" parameterType="map" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/>
+        from t_hotel
+    <where>
+      <if test="key != null">
+        AND (hotel_name LIKE CONCAT('%', #{key}, '%')
+        OR address LIKE CONCAT('%', #{key}, '%'))
+      </if>
+        and merchant_id = #{merchantId}
+    </where>
+        limit #{offset}, #{pageSize}
+  </select>
+
+  <select id="countByMerchantId" parameterType="map" resultType="long">
+    select count(*)
+    from t_hotel
+    <where>
+      <if test="key != null">
+        AND (hotel_name LIKE CONCAT('%', #{key}, '%')
+        OR address LIKE CONCAT('%', #{key}, '%'))
+      </if>
+      and merchant_id = #{merchantId}
+    </where>
+  </select>
+</mapper>
